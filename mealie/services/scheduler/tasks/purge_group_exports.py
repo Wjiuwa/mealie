@@ -42,8 +42,7 @@ def purge_excess_files() -> None:
     limit = datetime.datetime.now(datetime.UTC) - datetime.timedelta(minutes=ONE_DAY_AS_MINUTES * 2)
 
     for file in directories.GROUPS_DIR.glob("**/export/*.zip"):
-        # TODO: fix comparison types
-        if file.stat().st_mtime < limit:  # type: ignore
+        if file.stat().st_mtime < limit.timestamp():
             file.unlink()
             logger.debug(f"excess group file removed '{file}'")
 
